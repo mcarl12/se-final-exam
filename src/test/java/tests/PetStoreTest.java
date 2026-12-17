@@ -139,7 +139,8 @@ public class PetStoreTest
         // test the exception thrown when trying to sell dog with no store ID
         Exception petNotFound = assertThrows(PetNotFoundSaleException.class, () -> petStore.soldPetItem(testDog));
         // make sure it's the expected exception
-        assertEquals("The pet is not part of the pet store!!", petNotFound.getMessage());
+        String errorMessage = "The Pet is not part of the pet store!!";
+        assertEquals(errorMessage, petNotFound.getMessage());
     }
 
 
