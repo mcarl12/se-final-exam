@@ -130,4 +130,17 @@ public class PetStoreTest
         assertTrue(Numbers.isEven(number));
     }
 
+    @Test
+    @DisplayName("Pet with no store ID test")
+    public void petNoStoreIdTest() {
+        // create test dog with no cost or store ID
+        Dog testDog = new Dog(AnimalType.DOMESTIC, Skin.FUR, Gender.FEMALE, Breed.GOLDEN_DOODLE);
+
+        // test the exception thrown when trying to sell dog with no store ID
+        Exception petNotFound = assertThrows(PetNotFoundSaleException.class, () -> petStore.soldPetItem(testDog));
+        // make sure it's the expected exception
+        assertEquals("The pet is not part of the pet store!!", petNotFound.getMessage());
+    }
+
+
 }
