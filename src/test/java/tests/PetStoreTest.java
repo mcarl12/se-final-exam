@@ -155,4 +155,19 @@ public class PetStoreTest
         assertEquals(21, testDog.getPetStoreId());
     }
 
+    @Test
+    @DisplayName("Cat Duplicate Record Exception Test")
+    public void catDupRecordExceptionTest() {
+        petStore.addPetInventoryItem(new Cat(AnimalType.DOMESTIC, Skin.FUR, Gender.MALE, Breed.RAGDOLL,
+                new BigDecimal("650.00"), 1));
+        Cat testCat = new Cat(AnimalType.DOMESTIC, Skin.FUR, Gender.MALE, Breed.POODLE,
+                new BigDecimal("650.00"), 1);
+
+        // Validation
+        String expectedMessage = "Duplicate Cat record store id [1]";
+        Exception exception = assertThrows(DuplicatePetStoreRecordException.class, () ->{
+            petStore.soldPetItem(testCat);});
+        assertEquals(expectedMessage, exception.getMessage(), "DuplicateRecordExceptionTest was NOT encountered!");
+    }
+
 }
