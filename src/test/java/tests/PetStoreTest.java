@@ -6,6 +6,7 @@ import animals.petstore.pet.attributes.Gender;
 import animals.petstore.pet.attributes.Skin;
 import animals.petstore.pet.types.Cat;
 import animals.petstore.pet.types.Dog;
+import animals.petstore.pet.types.Snake;
 import animals.petstore.store.DuplicatePetStoreRecordException;
 import animals.petstore.store.PetNotFoundSaleException;
 import animals.petstore.store.PetStore;
@@ -168,6 +169,33 @@ public class PetStoreTest
         Exception exception = assertThrows(DuplicatePetStoreRecordException.class, () ->{
             petStore.soldPetItem(testCat);});
         assertEquals(expectedMessage, exception.getMessage(), "DuplicateRecordExceptionTest was NOT encountered!");
+    }
+
+    private Snake storeSnake(int id) {
+        return new Snake(AnimalType.DOMESTIC, Skin.SCALES, Gender.FEMALE, Breed.BALL_PYTHON,
+                new BigDecimal("40.00"), id);
+    }
+
+    @Test
+    public void snakeSoldTest() throws DuplicatePetStoreRecordException, PetNotFoundSaleException {
+        Snake sold = storeSnake(4);
+        Snake kept = storeSnake(5);
+        petStore.addPetInventoryItem(sold);
+        petStore.addPetInventoryItem(kept);
+
+        assertSame(sold, petStore.soldPetItem(sold));
+        assertFalse(petStore.getPetsForSale().contains(sold));
+        assertTrue(petStore.getPetsForSale().contains(kept));
+        assertEquals(6, petStore.getPetsForSale().size());
+    }
+
+    @Test
+    public void snakeDupRecordExceptionTest() {
+        petStore.addPetInventoryItem(storeSnake(4));
+        petStore.addPetInventoryItem(storeSnake(4));
+
+        assertThrows(DuplicatePetStoreRecordException.class,
+                () -> petStore.soldPetItem(storeSnake(4)));
     }
 
 }
