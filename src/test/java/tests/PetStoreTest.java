@@ -143,5 +143,16 @@ public class PetStoreTest
         assertEquals(errorMessage, petNotFound.getMessage());
     }
 
+    @Test
+    @DisplayName("Set Pet Store ID test")
+    public void setPetStoreIdTest() {
+        // create test dog with no store ID
+        Dog testDog = new Dog(AnimalType.DOMESTIC, Skin.FUR, Gender.FEMALE, Breed.GERMAN_SHEPARD);
+        // set store ID to 21
+        testDog.setPetStoreId(21);
+
+        // test that testDog now has store ID of 21
+        assertEquals(21, testDog.getPetStoreId());
+    }
 
 }
